@@ -96,25 +96,72 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 .igs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.igs img{width:100%;display:block;border:1px solid #222}
 .post{justify-content:space-between;padding:34px 30px}.post .pn{font:900 60px/.86 Archivo;font-stretch:62%;text-transform:uppercase;overflow-wrap:anywhere}
 .post .pr{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}.post .pr b{display:block;font:900 34px/1 Archivo;font-stretch:70%;color:var(--pacc)}.post .pr span{font:500 10px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+
+.ln-hero{max-width:1080px;margin:0 auto;padding-left:18px;padding-right:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:56px 0 30px}
+@media(max-width:760px){.ln-hero{grid-template-columns:1fr;padding-top:28px}}
+.ln-tag{display:inline-block;font:500 12px IBM Plex Mono;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);border-radius:99px;padding:6px 12px;transform:rotate(-2deg);margin-bottom:18px}
+.ln-h{font:900 clamp(40px,7vw,72px)/.95 Archivo;font-stretch:75%;text-transform:uppercase;margin:0 0 18px}
+.ln-mark{color:#E10600;position:relative}
+.ln-again{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.ln-again .back{flex:none;padding:12px 16px;cursor:pointer;font-size:14px}
+.ln-stage{position:relative;height:440px;display:flex;justify-content:center;align-items:center}
+.ln-flip{position:relative;width:250px;height:354px;perspective:1200px}
+.ln-pg{position:absolute;inset:0;background:#0B0B0B;color:#F4F2EE;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.25);border-radius:4px;overflow:hidden;transform-origin:left center;animation:lnf 9s infinite;backface-visibility:hidden}
+.ln-p1{animation-delay:0s}.ln-p2{animation-delay:3s}.ln-p3{animation-delay:6s}
+@keyframes lnf{0%{opacity:0;transform:rotateY(70deg)}6%{opacity:1;transform:rotateY(0)}30%{opacity:1;transform:rotateY(0)}36%{opacity:0;transform:rotateY(-80deg)}100%{opacity:0;transform:rotateY(-80deg)}}
+.ln-ph{flex:1;display:flex;align-items:center;justify-content:center;background:#1a1a1a}.ln-red{background:linear-gradient(135deg,#E10600,#7a0300)}
+.ln-in{padding:16px;border-top:3px solid #E10600}.ln-in small{display:block;font:500 10px IBM Plex Mono;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.ln-in b{display:block;font:900 30px/1 Archivo;font-stretch:75%;text-transform:uppercase;margin-top:6px}.ln-in i{display:block;font:400 11px IBM Plex Sans;font-style:normal;opacity:.75;margin-top:6px}
+.ln-in table{width:100%;margin-top:14px;font:400 12px IBM Plex Sans;border-collapse:collapse}.ln-in td{padding:6px 0;border-bottom:1px solid #333}.ln-in td+td{text-align:right;font-weight:500}
+.ln-st{position:absolute;z-index:2;background:#F4F2EE;color:#0B0B0B;border:2px solid #0B0B0B;font:900 16px/1 Archivo;font-stretch:75%;text-transform:uppercase;padding:10px 14px;border-radius:12px;box-shadow:4px 4px 0 #0B0B0B;animation:lnb 3.2s ease-in-out infinite}
+.ln-st b{font-size:24px}.ln-s1{left:2%;top:18%;transform:rotate(-8deg)}.ln-s2{right:4%;top:10%;background:#E10600;color:#fff;border-radius:99px;animation-delay:.8s}.ln-s3{right:8%;bottom:12%;animation-delay:1.6s}
+@keyframes lnb{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.ln-run{overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;margin:10px 0 0;white-space:nowrap}
+.ln-run div{display:inline-block;font:900 22px Archivo;font-stretch:75%;text-transform:uppercase;animation:lnr 30s linear infinite}
+@keyframes lnr{to{transform:translateX(-50%)}}
+.ln-how{max-width:1080px;margin:0 auto;padding:48px 18px 60px}.ln-how h2{font:900 clamp(28px,4.5vw,44px)/1 Archivo;font-stretch:75%;text-transform:uppercase;margin:0 0 26px}
+.ln-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:760px){.ln-steps{grid-template-columns:1fr}}
+.ln-steps>div{border:2px solid var(--ink);border-radius:14px;padding:20px;box-shadow:5px 5px 0 var(--ink);background:var(--paper,#fff)}
+.ln-steps>div:nth-child(2){transform:rotate(1deg)}.ln-steps>div:nth-child(3){transform:rotate(-1deg)}
+.ln-n{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#E10600;color:#fff;align-items:center;justify-content:center;font:900 20px Archivo;margin-bottom:12px}
+.ln-steps b{display:block;font:700 18px IBM Plex Sans;margin-bottom:6px}.ln-steps p{margin:0;font:400 15px/1.45 IBM Plex Sans}
+.ln-small{font:500 12px IBM Plex Mono;letter-spacing:.04em;margin-top:26px;opacity:.75}
+@media(prefers-reduced-motion:reduce){.ln-pg,.ln-st,.ln-run div{animation:none}.ln-p1{opacity:1}}
 </style></head><body>
 <div class="top"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#F4F2EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#E10600" stroke-width="6" stroke-linecap="round"/></svg><span style="font:900 26px Archivo;font-stretch:75%;letter-spacing:.06em;transform:skewX(-8deg);display:inline-block">SIGNED</span></span><span class="k">The Record · 2026</span></div>
 
-<div id="landing">
-<section class="hero"><div>
-<h1>Your wins.<br>Your <b>record.</b></h1>
-<p class="lead">Every race, trophy, record and milestone you earned, in one book with your photos. Ready in seconds.</p>
-<button class="cta" id="start" style="gap:12px"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#0B0B0B" stroke-width="6" stroke-linecap="round"/></svg>Start my Record</button>
-<p class="k" style="margin-top:14px;color:var(--ink)">From 2 KD · 10 wins included</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="back" id="rsm" hidden style="flex:none;padding:12px 16px">Continue my book</button><label class="back" style="flex:none;padding:12px 16px;cursor:pointer">Upload my book PDF<input type="file" id="opf" accept=".pdf,application/pdf,.signed" hidden></label></div><p class="k" style="margin-top:6px">Athletes open now · Creators, business and professionals soon</p></div>
-<div class="book"><div class="bimg ph0"><svg class="bigmk" width="100%" height="100%" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#F4F2EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#E10600" stroke-width="6" stroke-linecap="round"/></svg></div><div class="binfo"><div class="bsp">Running · Padel · Gym</div><div class="bn">Your name</div><div class="bs"><div><b>36:39</b>10K</div><div><b>Winner</b>Padel Cup</div><div><b>180 kg</b>Deadlift</div></div></div></div>
+<div id="landing"><div class="ph0" hidden><svg class="bigmk" width="100%" height="100%" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#F4F2EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#E10600" stroke-width="6" stroke-linecap="round"/></svg></div>
+<section class="ln-hero">
+<div class="ln-copy">
+<div class="ln-tag">Athletes · season 2026</div>
+<h1 class="ln-h">You did the hard part.<br><span class="ln-mark">We make it a book.</span></h1>
+<p class="lead">Every race, medal and PR you ever sweated for, on real pages with your photos. Like a yearbook, but only about you.</p>
+<button class="cta" id="start" style="gap:12px"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#0B0B0B" stroke-width="6" stroke-linecap="round"/></svg>Make my book</button>
+<div class="ln-again"><button type="button" class="back" id="rsm" hidden>Continue my book</button><label class="back">Already have one? Upload your PDF<input type="file" id="opf" accept=".pdf,application/pdf,.signed" hidden></label></div>
+</div>
+<div class="ln-stage" aria-hidden="true">
+<div class="ln-st ln-s1">10K<br><b>36:39</b></div>
+<div class="ln-st ln-s2">Gold</div>
+<div class="ln-st ln-s3">PR</div>
+<div class="ln-flip">
+<div class="ln-pg ln-p1"><div class="ln-ph"><svg width="60%" viewBox="0 0 64 64"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#F4F2EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#E10600" stroke-width="6" stroke-linecap="round"/></svg></div><div class="ln-in"><small>Running · Padel · Gym</small><b>Your name</b></div></div>
+<div class="ln-pg ln-p2"><div class="ln-in" style="flex:1"><small>Profile</small><b>Your name</b><table><tr><td>Age</td><td>27</td></tr><tr><td>Blood</td><td>O+</td></tr><tr><td>Club</td><td>Kuwait SC</td></tr><tr><td>Since</td><td>2019</td></tr></table></div></div>
+<div class="ln-pg ln-p3"><div class="ln-ph ln-red"></div><div class="ln-in"><small>01 · Running · Race</small><b>36:39</b><i>Kuwait 10K · Overall 112 · M25-29 5th</i></div></div>
+</div>
+</div>
 </section>
-<section class="how">
-<div><b>01 · Your profile</b><p>Name, age, club, height, blood type. The first page, like a player card.</p></div>
-<div><b>02 · Your wins</b><p>Each win gets a page: photo, number, proof, and what it took. We ask the right things for your sport.</p></div>
-<div><b>03 · Your book</b><p>It builds the moment you finish. See every page, then check out.</p></div>
+<div class="ln-run" aria-hidden="true"><div>Running · Padel · Football · Hyrox · Swimming · Gym · Athletics · Cycling · Triathlon · Martial arts · Running · Padel · Football · Hyrox · Swimming · Gym · Athletics · Cycling · Triathlon · Martial arts ·</div></div>
+<section class="ln-how">
+<h2>How it works. It's three steps, promise.</h2>
+<div class="ln-steps">
+<div><span class="ln-n">1</span><b>Tell us who you are</b><p>Name, age, club, blood type. That's your player card, page one.</p></div>
+<div><span class="ln-n">2</span><b>Drop your wins</b><p>A photo and the number. Add the story if you want: what it took, your advice.</p></div>
+<div><span class="ln-n">3</span><b>Flip through your book</b><p>It's ready the second you finish. Download it, post it, keep it forever.</p></div>
+</div>
+<p class="ln-small">About 5 minutes · have your photos ready · from 2 KD for 10 wins</p>
+<p class="ln-small" style="margin-top:4px">Creators, business and professionals coming soon</p>
 </section>
-<section class="how" style="padding-top:0"><div style="grid-column:1/-1"><b>What you get</b><p>A book, ready as PDF: cover, profile page, one page per win, closing page. 2 KD with 10 wins included.</p>
-<p style="margin-top:8px">Extras, if you want them: more wins (0.250 KD per 5), your own colours, a PRs page, an Instagram post and a carousel (0.500 KD each). You see a preview of each before you pay.</p>
-<p style="margin-top:8px">Takes about 5 minutes. Have your photos ready.</p></div></section></div>
+</div>
+
 
 <div class="pane" id="seg">
 <h2>What are you?</h2><p class="hint">Pick the one that fits you best.</p>
