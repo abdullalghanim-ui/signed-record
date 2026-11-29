@@ -181,7 +181,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 <div class="nav" id="cobar" style="display:none"><div><button type="button" class="back" id="pdf" style="flex:.8!important;font-size:15px">Preview PDF</button><button type="button" class="next" id="gco">Checkout</button></div></div></div>
 <div class="pane" id="co" style="max-width:560px"><h2>Checkout</h2><p class="hint">Everything you get, with a preview of each. Add or remove extras, the total updates.</p>
 <div id="corows"></div>
-<div class="sum" id="bill"></div>
+<button type="button" class="next" id="agf" style="width:100%;margin:0 0 12px;background:transparent;color:var(--ink);border:1px solid var(--rule)">I am an AG friend · free</button><div class="sum" id="bill"></div>
 <form id="od" name="order" method="POST" data-netlify="true" netlify-honeypot="bot"><input type="hidden" name="form-name" value="order"><p class="hp"><input name="bot"></p><input type="hidden" name="name"><input type="hidden" name="phone"><input type="hidden" name="total"><input type="hidden" name="breakdown">
 <label><span>Anything to add or fix? (optional)</span><input name="note"></label>
 <button type="button" class="cta" id="odb" style="width:100%">Place order · <span id="odt"></span></button></form><p class="hint" id="fbt" style="margin-top:10px"></p>
@@ -260,11 +260,11 @@ const rtabs=()=>{const ks=Object.keys(REC);if(!rcur)rcur=[...pick].find(k=>REC[k
 const KD=n=>n.toFixed(3)+' KD';let igP=false,igC=false;
 const lines=()=>{const n=items.length,L=[['Your book · up to 10 wins',2]];const ex=Math.ceil(Math.max(0,n-10)/5);if(ex)L.push(['Extra wins · '+(n-10)+' more ('+ex+' x 5)',ex*.25]);
  if($('#theme').value==='Custom')L.push(['Custom colours',.5]);if(prOn&&hasRec())L.push(['PRs page',.5]);if(igP)L.push(['Instagram post',.5]);if(igC)L.push(['Instagram carousel',.5]);return L};
-const bill=()=>{const L=lines(),t=L.reduce((a,b)=>a+b[1],0);const h='<span class="k">Your price</span>'+L.map(([a,b])=>'<div style="display:flex;justify-content:space-between"><span>'+esc(a)+'</span><b>'+KD(b)+'</b></div>').join('')+'<div style="display:flex;justify-content:space-between;border-top:1px solid #333;margin-top:6px;padding-top:6px"><b>Total</b><b>'+KD(t)+'</b></div>';
+const bill=()=>{const L=lines();if(agF)L.push(['AG friend',-L.reduce((a,b)=>a+b[1],0)]);const t=Math.max(0,L.reduce((a,b)=>a+b[1],0));const h='<span class="k">Your price</span>'+L.map(([a,b])=>'<div style="display:flex;justify-content:space-between"><span>'+esc(a)+'</span><b>'+KD(b)+'</b></div>').join('')+'<div style="display:flex;justify-content:space-between;border-top:1px solid #333;margin-top:6px;padding-top:6px"><b>Total</b><b>'+KD(t)+'</b></div>';
  $('#price').innerHTML=h;$('#bill').innerHTML=h;$('#odt').textContent=KD(t);return t};
 $('#prb').onclick=()=>{const w=$('#prw');w.hidden=!w.hidden;prOn=!w.hidden;$('#prb').textContent=w.hidden?'+ Add my PRs · 0.500 KD':'Remove my PRs';if(!w.hidden)rtabs();bill()};
 const WM='<div class="wm">'+Array(40).fill('<span>SIGNED · PREVIEW</span>').join('')+'</div>';
-let prOn=false;const prData=()=>{const d={};for(const [k,o] of Object.entries(recs))for(const [n,v] of Object.entries(o))if(v)(d[k]=d[k]||{})[n]=v;
+let prOn=false,agF=false;const prData=()=>{const d={};for(const [k,o] of Object.entries(recs))for(const [n,v] of Object.entries(o))if(v)(d[k]=d[k]||{})[n]=v;
  for(const it of items)if(/Personal best|Benchmark|Lift/.test(it.type)&&it.v.res){const k=it.sport,n=it.v.cat||it.v.name||it.type;(d[k]=d[k]||{});if(!d[k][n])d[k][n]=it.v.res}return d};
 const hasRec=()=>Object.keys(prData()).length>0;
 const theme=()=>{const c=$('#theme').value==='Custom'?[$('#c1').value,$('#c2').value,$('#c3').value]:['#0B0B0B','#F4F2EE','#E10600'];
@@ -290,10 +290,10 @@ const renderBook=()=>{const cv=$('#cover').files[0],u=f=>f?URL.createObjectURL(f
  {const age=F.dob.value?Math.floor((Date.now()-new Date(F.dob.value))/31557600000):'';const P=[['Age',age],['Nationality',F.nationality.value],['Height',F.height.value],['Weight',F.weight.value],['Blood type',F.blood.value],['Club or team',F.club.value],['Position or event',F.role.value],['Training since',F.since.value],['Instagram',F.instagram.value]].filter(x=>x[1]!=='');
  const pp='<div class="pg prf"><div class="binfo" style="border-top:0;flex:1"><div class="bsp">Profile</div><div class="bn" style="font-size:46px">'+esc(F.name.value)+'</div>'+(F.bio.value?'<p class="story" style="font-size:14px">'+esc(F.bio.value)+'</p>':'')+'<table class="rt" style="margin-top:14px">'+P.map(([a,b])=>'<tr><td>'+a+'</td><td>'+esc(b)+'</td></tr>').join('')+'<tr><td>Sports</td><td>'+esc([...pick].join(', '))+'</td></tr><tr><td>Wins in this book</td><td>'+items.length+'</td></tr></table></div></div>';
  const ix=h.indexOf('<div class="pg',10);h=ix>0?h.slice(0,ix)+pp+h.slice(ix):h+pp}
-$('#bk').innerHTML=h;setCover($('#bkc'));theme();$$('#bk .pg').forEach(p=>p.insertAdjacentHTML('beforeend',WM));bill()};
+$('#bk').innerHTML=h;setCover($('#bkc'));theme();$$('#bk .pg').forEach(p=>p.insertAdjacentHTML('beforeend',agF?'':WM));bill()};
 const mini=(node,W,H,box,bw,bh)=>{const c=node.cloneNode(true);c.removeAttribute('id');c.style.cssText+=';width:'+W+'px;height:'+H+'px;aspect-ratio:auto;margin:0;border:0;transform:scale('+Math.max(bw/W,bh/H)+')';box.appendChild(c)};
 const postNode=()=>{const top=items.slice(0,4).map(it=>'<div><b>'+esc(headline(it))+'</b><span>'+esc(it.v.cat&&it.v.res?it.v.cat:it.type)+'</span></div>').join('');const tc=theme();
- const d=document.createElement('div');d.className='pg post';d.innerHTML=WM+'<div><div class="bsp">'+esc([...pick].join(' · '))+'</div><div class="pn">'+esc(F.name.value)+'</div></div><div class="pr">'+top+'</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="k">My record · 2026</span>'+$('.top svg').outerHTML+'</div>';
+ const d=document.createElement('div');d.className='pg post';d.innerHTML=(agF?'':WM)+'<div><div class="bsp">'+esc([...pick].join(' · '))+'</div><div class="pn">'+esc(F.name.value)+'</div></div><div class="pr">'+top+'</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="k">My record · 2026</span>'+$('.top svg').outerHTML+'</div>';
  d.querySelectorAll('svg path').forEach(x=>{const o=x.getAttribute('stroke');x.setAttribute('stroke',o==='#E10600'?tc[2]:tc[1])});return d};
 const coRender=()=>{const n=items.length,ex=Math.ceil(Math.max(0,n-10)/5),pgs=$$('#bk .pg');
  const rows=[{k:'book',t:'Your book',d:'Cover, profile, '+Math.min(n,10)+' wins, closing page. PDF, print ready.',p:2,fixed:1,on:1,pv:b=>mini(pgs[0],296,420,b,110,138)}];
@@ -308,7 +308,7 @@ const coRender=()=>{const n=items.length,ex=Math.ceil(Math.max(0,n-10)/5),pgs=$$
    if(r.k==='pr'){prOn=!prOn;$('#prw').hidden=!prOn;renderBook()}if(r.k==='post')igP=!igP;if(r.k==='car')igC=!igC;coRender()};
   const sv=el.querySelector('.sv');if(sv)sv.onclick=()=>igRun(sv,async()=>{if(r.k==='post')await give(await shot([postNode()],360,450),'SIGNED-post-preview');else await give(await shot($$('#bk .pg'),360,450),'SIGNED-carousel-preview')})});
  theme();bill()};
-$('#gco').onclick=()=>{open('#co');coRender()};$('#cob').onclick=()=>open('#done');
+$('#agf').onclick=()=>{agF=!agF;$('#agf').textContent=agF?'AG friend · applied':'I am an AG friend · free';$$('.wm').forEach(x=>x.remove());if(!agF)$$('#bk .pg').forEach(p=>p.insertAdjacentHTML('beforeend',WM));coRender()};$('#gco').onclick=()=>{open('#co');coRender()};$('#cob').onclick=()=>open('#done');
 $('#odb').onclick=async()=>{const O=$('#od'),t=bill();O.name.value=F.name.value;O.phone.value=F.phone.value;O.total.value=KD(t);O.breakdown.value=lines().map(([a,b])=>a+': '+KD(b)).join(' | ');
  $('#odb').disabled=true;try{const r=await fetch(FU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(O)).toString()});if(r.type!=='opaque'&&!r.ok)throw 0;
  $('#fbt').textContent='Order received. Your payment link comes on WhatsApp to '+F.phone.value+'. Once paid, you get the clean book and posts.'}catch(e){$('#fbt').textContent='Could not send. Try again.';$('#odb').disabled=false}};
