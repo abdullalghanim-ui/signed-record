@@ -196,7 +196,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 <div class="step on"><h2>You</h2><p class="hint">This goes on your cover.</p>
 <label><span>Name on the cover</span><input name="name" autocomplete="name" data-req></label>
 <label><span>WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="+965" data-req></label>
-<label><span>Instagram</span><input name="instagram" placeholder="@yourname"></label>
+<label><span>Instagram</span><input name="instagram" placeholder="@yourname"></label><label><span>Your signature (initials)</span><input name="initials" maxlength="4" placeholder="AG" autocomplete="off" style="text-transform:none"></label>
 <div class="k" style="margin-top:22px;color:var(--ink)">Your profile page (optional)</div><p class="hint" style="margin:2px 0 0">The first page of your book. Fill what you want, skip the rest.</p>
 <div class="row"><label><span>Date of birth</span><input name="dob" type="date"></label><label><span>Nationality</span><input name="nationality" placeholder="Kuwaiti"></label></div>
 <div class="row"><label><span>Height</span><input name="height" placeholder="182 cm"></label><label><span>Weight</span><input name="weight" placeholder="78 kg"></label></div>
@@ -330,7 +330,7 @@ BK.onclick=()=>{if(s>0){s--;E.textContent='';show()}};
 F.addEventListener('input',e=>{e.target.classList.remove('bad')});
 const shrink=f=>new Promise(r=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>r(new File([b],'photo.jpg',{type:'image/jpeg'})),'image/jpeg',.72)};img.onerror=()=>r(f);img.src=URL.createObjectURL(f)});
 
-const ini=()=>(F.name.value||'').trim().split(/\s+/).filter(Boolean).slice(0,3).map(w=>w[0].toUpperCase()).join('');
+const ini=()=>(F.initials&&F.initials.value.trim())||(F.name.value||'').trim().split(/\s+/).filter(Boolean).slice(0,3).map(w=>w[0].toUpperCase()).join('');
 const renderBook=()=>{const cv=$('#cover').files[0],u=f=>f?URL.createObjectURL(f):'';
  const mk=$('.top svg').outerHTML;
  const top=items.slice(0,3).map(it=>'<div><b>'+esc(headline(it))+'</b>'+esc(it.v.cat&&it.v.res?it.v.cat:it.type)+'</div>').join('');
