@@ -104,7 +104,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 <h1>Your wins.<br>Your <b>record.</b></h1>
 <p class="lead">Every race, trophy, record and milestone you earned, in one book with your photos. Ready in seconds.</p>
 <button class="cta" id="start" style="gap:12px"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#0B0B0B" stroke-width="6" stroke-linecap="round"/></svg>Start my Record</button>
-<p class="k" style="margin-top:14px;color:var(--ink)">From 2 KD · 10 wins included</p><p class="k" style="margin-top:6px">Athletes open now · Creators, business and professionals soon</p></div>
+<p class="k" style="margin-top:14px;color:var(--ink)">From 2 KD · 10 wins included</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="back" id="rsm" hidden style="flex:none;padding:12px 16px">Continue my book</button><label class="back" style="flex:none;padding:12px 16px;cursor:pointer">Open my book file<input type="file" id="opf" accept=".signed,.json,application/json" hidden></label></div><p class="k" style="margin-top:6px">Athletes open now · Creators, business and professionals soon</p></div>
 <div class="book"><div class="bimg ph0"><svg class="bigmk" width="100%" height="100%" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 12 C34 4 14 8 18 21 C21 31 44 28 42 41 C40 52 20 54 10 46 C18 52 30 55 40 55 L52 55" fill="none" stroke="#F4F2EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 55 L58 47" fill="none" stroke="#E10600" stroke-width="6" stroke-linecap="round"/></svg></div><div class="binfo"><div class="bsp">Running · Padel · Gym</div><div class="bn">Your name</div><div class="bs"><div><b>36:39</b>10K</div><div><b>Winner</b>Padel Cup</div><div><b>180 kg</b>Deadlift</div></div></div></div>
 </section>
 <section class="how">
@@ -178,7 +178,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 </div>
 <div class="pane" id="done" style="max-width:520px"><div id="bk"></div>
 <div class="igw" id="igw"></div>
-<div class="nav" id="cobar" style="display:none"><div><button type="button" class="back" id="pdf" style="flex:.8!important;font-size:15px">Preview PDF</button><button type="button" class="next" id="gco">Checkout</button></div></div></div>
+<button type="button" class="back" id="sbf" style="width:100%;margin:14px 0 0;padding:14px">Save my book file · edit or add wins later</button><div class="nav" id="cobar" style="display:none"><div><button type="button" class="back" id="pdf" style="flex:.8!important;font-size:15px">Preview PDF</button><button type="button" class="next" id="gco">Checkout</button></div></div></div>
 <div class="pane" id="co" style="max-width:560px"><h2>Checkout</h2><p class="hint">Everything you get, with a preview of each. Add or remove extras, the total updates.</p>
 <div id="corows"></div>
 <button type="button" class="next" id="agf" style="width:100%;margin:0 0 12px;background:transparent;color:var(--ink);border:1px solid var(--rule)">I am an AG friend · free</button><div class="sum" id="bill"></div>
@@ -199,6 +199,7 @@ const F=$('#f'),E=$('#err'),NX=$('#next'),BK=$('#back'),ST=$$('.step'),BAR=$$('.
 let s=0,cur=null;const items=[];const pick=new Set();
 const open=id=>{$$('#landing,.pane').forEach(x=>x.style.display='none');$(id).style.display='block';$('#nav').hidden=id!=='#app';$('#cobar').style.display=id==='#done'?'block':'none';scrollTo(0,0)};
 $('#start').onclick=()=>open('#seg');
+
 $$('#seg .opt').forEach(b=>b.onclick=()=>{$$('#seg .opt').forEach(x=>x.classList.toggle('on',x===b));
  if(b.dataset.v==='Athlete'){open('#app');show()}else{$('#wl').style.display='block';$('#wls').value=b.dataset.v;$('#wlt').textContent=b.dataset.v;$('#wl').scrollIntoView({behavior:'smooth'})}});
 $('#wlb').onclick=async()=>{const W=$('#wl');if(!W.name.value||!W.phone.value){$('#wle').textContent='Add your name and WhatsApp.';return}
@@ -343,5 +344,28 @@ NX.onclick=async()=>{if(!check())return;if(s<4){s++;show();return}
  const d=new FormData(F);if($('#cover').files[0])d.set('cover',await shrink($('#cover').files[0]));for(const it of items.filter(i=>i.slot<=SLOTS)){if(it.photo)d.set('item'+it.slot+'_photo',await shrink(it.photo));if(it.proof)d.set('item'+it.slot+'_proof',await shrink(it.proof))}d.delete('dump_files');for(const [n,f] of [...$('#dumpf').files].slice(0,5).entries())d.append('dump'+(n+1),await shrink(f));
  try{const r=await fetch(FU,{method:'POST',mode:'no-cors',body:d});if(r.type!=='opaque'&&!r.ok)throw 0}catch(e){console.log('send failed')}
  renderBook();open('#done');NX.disabled=false};
+const DB=()=>new Promise((r,j)=>{const q=indexedDB.open('signed',1);q.onupgradeneeded=()=>q.result.createObjectStore('b');q.onsuccess=()=>r(q.result);q.onerror=j});
+const idb=async v=>{try{const d=await DB();return await new Promise(r=>{const o=d.transaction('b',v?'readwrite':'readonly').objectStore('b');const q=v?o.put(v,'book'):o.get('book');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}};
+const U=new WeakMap();
+const toURL=async f=>{if(!f)return '';if(U.has(f))return U.get(f);const b=await shrink(f);const u=await new Promise(r=>{const R=new FileReader();R.onload=()=>r(R.result);R.onerror=()=>r('');R.readAsDataURL(b)});U.set(f,u);return u};
+const toFile=async u=>{if(!u)return null;const b=await (await fetch(u)).blob();const f=new File([b],'photo.jpg',{type:b.type||'image/jpeg'});U.set(f,u);return f};
+const pack=async()=>{const f={};[...F.elements].forEach(e=>{if(e.name&&!['file','radio','checkbox','hidden'].includes(e.type))f[e.name]=e.value});['c1','c2','c3','theme','cstyle'].forEach(k=>{const e=$('#'+k);if(e)f['#'+k]=e.value});
+ return {v:1,saved:Date.now(),f,pick:[...pick],recs:JSON.parse(JSON.stringify(recs)),cover:await toURL($('#cover').files[0]),items:await Promise.all(items.map(async it=>({sport:it.sport,type:it.type,v:it.v,photo:await toURL(it.photo)})))}};
+let svT=0;const autosave=()=>{clearTimeout(svT);svT=setTimeout(async()=>{if(!F.name.value&&!items.length)return;idb(await pack())},1200)};
+F.addEventListener('input',autosave);F.addEventListener('change',autosave);document.addEventListener('click',e=>{if(e.target.closest('#app'))autosave()});
+const restore=async d=>{if(!d||!d.f)return false;
+ for(const [k,v] of Object.entries(d.f)){if(k[0]==='#'){const e=$(k);if(e)e.value=v}else if(F.elements[k]&&F.elements[k].type!=='file')F.elements[k].value=v}
+ const tb=$$('#thm .opt').find(b=>b.dataset.t===(d.f['#theme']||'Classic'));if(tb)tb.click();
+ const cb=$$('#cst .opt').find(b=>b.dataset.c===d.f['#cstyle']);if(cb)cb.click();
+ pick.clear();(d.pick||[]).forEach(k=>pick.add(k));$$('#sports .opt').forEach(b=>b.classList.toggle('on',pick.has(b.dataset.k)));
+ for(const k in recs)delete recs[k];Object.assign(recs,d.recs||{});
+ if(d.cover){const f=await toFile(d.cover);const dt=new DataTransfer();dt.items.add(f);$('#cover').files=dt.files;$('#cover').dispatchEvent(new Event('change'))}
+ items.length=0;slotN=0;for(const it of d.items||[])items.push({slot:slotFree(),sport:it.sport,type:it.type,v:it.v||{},photo:await toFile(it.photo)});
+ open('#app');s=2;show();return true};
+const saveFile=async()=>{const d=await pack();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='SIGNED-'+((F.name.value||'my-book').trim().replace(/\s+/g,'-'))+'.signed';document.body.appendChild(a);a.click();a.remove()};
+$('#sbf').onclick=saveFile;
+$('#rsm').onclick=async()=>{await restore(await idb())};
+$('#opf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!await restore(d))throw 0;idb(d)}catch(x){alert('This file could not be opened.')}};
+idb().then(d=>{if(d&&d.f){$('#rsm').hidden=false;$('#rsm').textContent='Continue my book'+(d.f.name?' · '+d.f.name:'')}});
 }
 </script></body></html>
